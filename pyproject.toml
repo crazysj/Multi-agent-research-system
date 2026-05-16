@@ -34,16 +34,28 @@ dev = [
   "ruff>=0.6,<1.0",
 ]
 
-[tool.uv]
-dev-dependencies = [
+[dependency-groups]
+dev = [
   "pytest>=8.2,<9.0",
   "pytest-django>=4.8,<5.0",
   "ruff>=0.6,<1.0",
 ]
 
+[tool.setuptools.packages.find]
+include = [
+  "agents*",
+  "apps*",
+  "config*",
+  "core*",
+  "infrastructure*",
+  "orchestration*",
+  "schemas*",
+  "workers*",
+]
+
 [tool.ruff]
 line-length = 100
-target-version = "py39"
+target-version = "py310"
 
 [tool.pytest.ini_options]
 DJANGO_SETTINGS_MODULE = "config.settings.test"
