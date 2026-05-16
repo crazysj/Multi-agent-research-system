@@ -1,0 +1,51 @@
+[project]
+name = "research-agent-backend"
+version = "0.1.0"
+description = "Production-quality MVP backend for a multi-agent AI research system."
+requires-python = ">=3.10,<3.14"
+dependencies = [
+  "celery>=5.4,<6.0",
+  "django>=5.2.14,<5.3",
+  "django-cors-headers>=4.3,<5.0",
+  "djangorestframework>=3.16.1,<4.0",
+  "dj-database-url>=2.2,<3.0",
+  "gunicorn>=22.0,<23.0",
+  "httpx>=0.27,<1.0",
+  "langchain>=0.3,<0.4",
+  "langchain-core>=0.3,<0.4",
+  "langchain-openai>=0.2,<0.3",
+  "langgraph>=0.2,<0.3",
+  "openai>=1.40,<2.0",
+  "psycopg[binary]>=3.2,<4.0",
+  "pydantic>=2.8,<3.0",
+  "pydantic-settings>=2.4,<3.0",
+  "python-json-logger>=3.3.0,<4.0",
+  "redis>=5.0,<6.0",
+  "structlog>=24.2,<25.0",
+  "uvicorn>=0.30,<1.0",
+  "whitenoise>=6.7,<7.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.2,<9.0",
+  "pytest-django>=4.8,<5.0",
+  "pytest-celery>=1.0,<2.0",
+  "ruff>=0.6,<1.0",
+]
+
+[tool.uv]
+dev-dependencies = [
+  "pytest>=8.2,<9.0",
+  "pytest-django>=4.8,<5.0",
+  "ruff>=0.6,<1.0",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings.test"
+python_files = ["tests.py", "test_*.py", "*_tests.py"]
+addopts = "-q"
